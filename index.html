@@ -207,6 +207,7 @@ const compact = n => {
  if(Math.abs(n)>=1000) return (n/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mil";
  return fmt(n);
 };
+const moneyCompact = n => "R$ " + compact(n);
 const uniq = arr => [...new Set(arr)].sort((a,b)=>String(a).localeCompare(String(b),"pt-BR"));
 const validSales = DATA.filter(d => d.status.toLowerCase()!=="cancelled");
 const cancelled = DATA.length-validSales.length;
@@ -298,8 +299,8 @@ function render(){
  $("activeCount").textContent=`${n} vendas ativas · ${cancelled} canceladas excluídas`;
  $("kpiSales").textContent=fmt(n);
  $("kpiSalesSub").textContent=n===1?"1 registro considerado":`${n} registros considerados`;
- $("kpiRevenue").textContent=compact(total);
- $("kpiMedian").textContent=compact(med);
+ $("kpiRevenue").textContent=moneyCompact(total);
+ $("kpiMedian").textContent=moneyCompact(med);
  $("kpiTopModel").textContent=leader?leader.name:"—";
  $("kpiTopModelSub").textContent=leader?`${fmt(leader.total)} · ${leader.count} vendas`:"Sem registros";
  const topModels=byModel.slice(0,8);
