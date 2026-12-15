@@ -116,11 +116,11 @@ Não foi utilizado agente com skill específico.
 
 ### Dashboard completa
 
-![Visão geral da dashboard Porsche](assets/dashboard-porsche.png)
+![Visão geral da dashboard](assets/porsche-dashboard-visao-geral.png)
 
 ### Exemplo de filtro aplicado — Porsche 911 Dakar
 
-![Dashboard com filtro aplicado](assets/dashboard-filtro.png)
+![Dashboard com filtro aplicado](assets/porsche-dashboard-filtro.png)
 
 ## 9. Estrutura do projeto
 
