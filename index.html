@@ -302,7 +302,7 @@ function render(){
  $("kpiRevenue").textContent=moneyCompact(total);
  $("kpiMedian").textContent=moneyCompact(med);
  $("kpiTopModel").textContent=leader?leader.name:"—";
- $("kpiTopModelSub").textContent=leader?`${fmt(leader.total)} · ${leader.count} vendas`:"Sem registros";
+ $("kpiTopModelSub").textContent=leader?`${moneyCompact(leader.total)} · ${leader.count} vendas`:"Sem registros";
  const topModels=byModel.slice(0,8);
  barRows("modelChart",topModels,Math.max(1,...topModels.map(x=>x.total)));
  const hiPct=hi.rows.length?`Top 25% · ${hi.rows.length} vendas · corte ≥ ${fmt(hi.threshold)}`:"Sem vendas no quartil superior";
