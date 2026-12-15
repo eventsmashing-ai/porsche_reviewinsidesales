@@ -71,25 +71,22 @@ As principais alterações foram:
 - Implementação de filtros dinâmicos.
 - Refinamento visual inspirado na identidade da Porsche, utilizando preto, branco e vermelho.
 
-## 5. Tratamento da base de dados
+## 5. Preparação e tratamento da base
 
-A base original utilizada possui 100 registros e 8 colunas, em uma aba chamada `Sanitized`.
+A base utilizada foi a planilha sanitizada disponibilizada no desafio, com 100 registros e 8 colunas. Foi utilizada a aba `Sanitized`, priorizando os campos tratados em vez dos dados crus.
 
-Tratamentos e verificações realizados:
+Na preparação e validação dos dados:
 
-- Identificação de 24 registros sem data válida.
-- Conversão das datas inválidas para valores nulos.
-- Identificação de 17 datas posteriores a 14/12/2026.
-- Identificação de 7 registros com status `Cancelled`.
-- Exclusão das vendas canceladas dos indicadores de vendas e receita.
-- Preservação dos demais campos para análise e filtragem.
-- Não foram criadas datas artificialmente para preencher informações ausentes.
+- Foram considerados os campos de data da venda, modelo Porsche, ano do veículo, preço, método de pagamento, cidade, estado e status.
+- Os campos de ano e preço foram tratados como valores numéricos para permitir cálculos e comparações.
+- Foram identificados 24 registros com data inválida (`INVALID`), tratados como valores nulos (`null`) na dashboard.
+- Foram identificadas 17 datas posteriores a 14/12/2026. Esses registros foram sinalizados na verificação de qualidade, sem afirmar que foram excluídos.
+- Foram identificados 7 registros com status `Cancelled`, desconsiderados nos indicadores de vendas e receita.
+- Não foram inventadas datas para preencher informações ausentes.
+- Como a planilha não informa a moeda, os valores financeiros são apresentados sem atribuição de símbolo monetário.
+- A base não contém a data de abertura das oportunidades, portanto não permite calcular o tempo entre abertura e fechamento de uma venda.
 
-A base não informa a moeda dos valores financeiros. Por isso, a dashboard apresenta os valores sem atribuir uma moeda.
-
-A base também não possui data de abertura das oportunidades, impossibilitando o cálculo do ciclo de vendas.
-
-**Importante:** os dados são uma amostra sanitizada para fins educacionais e não representam resultados oficiais da Porsche.
+A base é uma amostra sanitizada para fins educacionais e não representa resultados oficiais da Porsche.
 
 ## 6. Resultados da análise
 
