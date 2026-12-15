@@ -1,95 +1,155 @@
 # Porsche | Sales Intelligence
 
-Dashboard interativa de análise de desempenho comercial de veículos Porsche, desenvolvida em HTML, CSS e JavaScript, com foco em indicadores de vendas, receita, modelos, cidades e métodos de pagamento.
+Dashboard interativa para análise de desempenho comercial de veículos Porsche, desenvolvida em HTML, CSS e JavaScript.
 
-## 🔗 Acesso ao projeto
+## 🔗 Links do projeto
 
-- **Dashboard publicada:** https://eventsmashing-ai.github.io/porsche_reviewinsidesales/
+- **Dashboard online:** https://eventsmashing-ai.github.io/porsche_reviewinsidesales/
 - **Repositório GitHub:** https://github.com/eventsmashing-ai/porsche_reviewinsidesales
 
-## 1. Perguntas de negócio escolhidas
+## 1. Objetivo do projeto
 
-Foram definidas três perguntas principais para orientar a análise:
+Desenvolver uma dashboard interativa para analisar o desempenho comercial de vendas Porsche, facilitando a identificação de modelos com maior receita, métodos de pagamento mais frequentes e desempenho por cidade.
 
-**1. Quais modelos Porsche apresentam maior desempenho em vendas?**
+## 2. Perguntas de negócio
 
-O objetivo é identificar os modelos com maior receita registrada e quantidade de vendas, permitindo compreender quais veículos possuem maior representatividade comercial.
+**1. Quais modelos Porsche apresentam maior receita?**
+
+Identificar os modelos com maior participação na receita registrada e comparar seu desempenho comercial.
 
 **2. Qual método de pagamento aparece com maior frequência nas maiores vendas?**
 
-A análise considera o quartil superior dos valores de venda (25% maiores valores), permitindo identificar os métodos de pagamento mais frequentes nas transações de maior valor.
+Analisar os métodos de pagamento utilizados nas 25% maiores transações.
 
-**3. Em quais cidades o processo de venda demora mais?**
+**3. Como o desempenho comercial varia entre cidades?**
 
-Essa pergunta foi proposta para investigar a eficiência comercial por localidade. Entretanto, a base não possui a data de abertura da oportunidade, apenas a data da venda. Por isso, não foi possível calcular o tempo de fechamento. Como análise alternativa, foi desenvolvido um ranking de receita por cidade.
+Comparar a receita registrada por cidade e identificar as localidades com maior participação nas vendas.
 
-## 2. Indicadores e KPIs
+A análise de tempo de fechamento por cidade foi considerada, mas não pôde ser calculada porque a base não possui a data de abertura das oportunidades.
 
-Foram implementados os seguintes indicadores:
+## 3. Indicadores e funcionalidades
+
+A dashboard apresenta:
 
 - Total de vendas.
 - Receita total.
 - Ticket mediano.
 - Modelo com maior receita.
-- Receita acumulada por modelo.
-- Desempenho comercial por cidade.
-- Distribuição dos métodos de pagamento nas maiores vendas.
+- Receita por modelo Porsche.
+- Desempenho por cidade.
+- Métodos de pagamento nas maiores vendas.
 
-Os indicadores e gráficos são atualizados dinamicamente conforme os filtros selecionados.
-
-### Filtros disponíveis
-
+**Filtros interativos:**
 - Modelo Porsche.
 - Cidade.
 - Ano do veículo.
 - Método de pagamento.
 
-## 3. Prompt utilizado na criação da dashboard
+Os indicadores e gráficos são atualizados conforme os filtros selecionados.
+
+## 4. Prompt utilizado
 
 ### Prompt inicial
 
-"Utilizando o recurso Canvas, desenvolva uma dashboard em HTML para análise de vendas da Porsche.
+"Crie uma dashboard em HTML para análise de vendas da Porsche, utilizando filtros por modelo, cidade, ano do veículo e método de pagamento.
 
-A dashboard deve apresentar filtros por modelo Porsche, cidade, ano do veículo e método de pagamento.
-
-As perguntas de negócio são:
+A dashboard deve responder:
 - Quais modelos Porsche apresentam maior desempenho em vendas?
-- Qual método de pagamento aparece nas maiores vendas?
-- Em quais cidades as vendas demoram mais para serem concluídas?
+- Qual método de pagamento aparece com maior frequência nas maiores vendas?
+- Como o desempenho comercial varia entre cidades?"
 
-Utilize como referência visual o site oficial da Porsche Brasil, com um design minimalista, sofisticado, moderno e elegante."
+### Evolução até a versão final
 
-### Evolução do prompt até a versão final
+Durante o desenvolvimento, foram acrescentadas melhorias para tornar a dashboard mais executiva e visualmente sofisticada.
 
-Durante o desenvolvimento, foram solicitadas melhorias para tornar a dashboard mais executiva e analítica.
+As principais alterações foram:
 
-A principal evolução foi a inclusão de indicadores no topo da página, especialmente:
+- Inclusão dos indicadores de total de vendas e receita total.
+- Inclusão do ticket mediano.
+- Inclusão do modelo com maior receita.
+- Criação de gráficos comparativos.
+- Implementação de filtros dinâmicos.
+- Refinamento visual inspirado na identidade da Porsche, utilizando preto, branco e vermelho.
 
-- Total de vendas.
-- Receita total.
+## 5. Tratamento da base de dados
 
-Também foram acrescentados o ticket mediano e o modelo com maior receita, além da atualização dinâmica dos KPIs e gráficos conforme os filtros.
+A base original utilizada possui 100 registros e 8 colunas, em uma aba chamada `Sanitized`.
 
-O layout foi refinado para apresentar uma identidade visual inspirada na Porsche, com contraste entre preto, branco e vermelho, tipografia elegante e organização dos indicadores.
+Tratamentos e verificações realizados:
 
-## 4. Tratamento e preparação da base de dados
+- Identificação de 24 registros sem data válida.
+- Conversão das datas inválidas para valores nulos.
+- Identificação de 17 datas posteriores a 14/12/2026.
+- Identificação de 7 registros com status `Cancelled`.
+- Exclusão das vendas canceladas dos indicadores de vendas e receita.
+- Preservação dos demais campos para análise e filtragem.
+- Não foram criadas datas artificialmente para preencher informações ausentes.
 
-A base utilizada contém 100 registros e 8 campos, disponibilizados em uma aba identificada como `Sanitized`.
+A base não informa a moeda dos valores financeiros. Por isso, a dashboard apresenta os valores sem atribuir uma moeda.
 
-Antes da utilização na dashboard, foram considerados os seguintes aspectos de qualidade:
+A base também não possui data de abertura das oportunidades, impossibilitando o cálculo do ciclo de vendas.
 
-- A base utilizada já estava em formato sanitizado, com nomes de campos tratados.
-- Os registros com datas inválidas foram identificados e representados como datas nulas no HTML.
-- Foram identificadas 24 datas inválidas.
-- Foram identificadas 17 datas posteriores a 14/12/2026.
-- Foram identificados 7 registros com status de cancelamento.
-- As vendas canceladas foram excluídas dos indicadores de vendas e receita.
-- Os valores monetários foram mantidos sem símbolo de moeda, pois a unidade monetária não estava informada.
-- Não foram preenchidas artificialmente as datas ausentes.
-- A ausência da data de abertura das oportunidades foi considerada uma limitação para a análise do ciclo de vendas.
+**Importante:** os dados são uma amostra sanitizada para fins educacionais e não representam resultados oficiais da Porsche.
 
-A dashboard utiliza uma amostra sanitizada, não representando indicadores oficiais da Porsche Brasil.
+## 6. Resultados da análise
 
-## 5. Ferramentas utilizadas
+Na visão inicial da dashboard:
 
-O desenvolvimento contou
+| Indicador | Resultado |
+|---|---:|
+| Total de vendas | 93 |
+| Receita total | 12,12 milhões |
+| Ticket mediano | 119,9 mil |
+| Modelo com maior receita | 911 Dakar |
+| Receita do 911 Dakar | 810.600 |
+
+## 7. Tecnologias e ferramentas utilizadas
+
+- **ChatGPT com Canvas:** desenvolvimento e aprimoramento da dashboard.
+- **HTML:** estrutura da aplicação.
+- **CSS:** identidade visual e responsividade.
+- **JavaScript:** filtros, cálculos e gráficos dinâmicos.
+- **Git:** controle de versão.
+- **GitHub:** armazenamento do código.
+- **GitHub Pages:** publicação da dashboard.
+
+Não foi utilizado agente com skill específico.
+
+## 8. Evidências
+
+Serão adicionadas imagens demonstrando:
+
+- Dashboard completa.
+- Indicadores executivos.
+- Exemplo de aplicação dos filtros.
+
+As evidências ficarão na pasta `assets/` do repositório.
+
+## 9. Estrutura do projeto
+
+```text
+porsche_reviewinsidesales/
+│
+├── index.html
+├── README.md
+│
+└── assets/
+    ├── dashboard-porsche.png
+    └── dashboard-filtro.png
+```
+
+## 10. Publicação
+
+O projeto foi publicado utilizando GitHub Pages, com a branch `main` e a pasta raiz do repositório.
+
+**Acesse a dashboard:**
+
+https://eventsmashing-ai.github.io/porsche_reviewinsidesales/
+
+**Acesse o repositório:**
+
+https://github.com/eventsmashing-ai/porsche_reviewinsidesales
+
+---
+
+Projeto desenvolvido para fins educacionais e de portfólio em análise de dados e Business Intelligence.
