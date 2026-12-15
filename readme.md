@@ -114,8 +114,6 @@ Não foi utilizado agente com skill específico.
 
 ## 8. Evidências
 
-## 8. Evidências
-
 # Visão geral da dashboard
 ![Visão geral da dashboard](assets/porsche-dashboard-visao-geral.png)
 
