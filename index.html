@@ -276,7 +276,8 @@ function barRows(container,items,max,kind="normal"){
  const el=$(container);
  if(!items.length){el.innerHTML='<div class="empty">Sem registros para esta combinação de filtros.</div>';return;}
  el.innerHTML=items.map((x,i)=>{
-  const w=max>0?Math.max(2,x.total/max*100):0;
+  const metric = kind === "payment" ? x.count : x.total;
+  const w = max > 0 ? Math.max(2, metric / max * 100) : 0;
   const label=kind==="payment"?`${x.name}`:x.name;
   const val=kind==="payment"?`${x.count} <small>(${(x.share*100).toLocaleString("pt-BR",{maximumFractionDigits:0})}%)</small>`:`${compact(x.total)} <small>· ${x.count}</small>`;
   return `<div class="${kind==="payment"?"payment-row":"bar-row"}">
