@@ -83,7 +83,7 @@ Na preparação e validação dos dados:
 - Foram identificadas 17 datas posteriores a 14/12/2026. Esses registros foram sinalizados na verificação de qualidade, sem afirmar que foram excluídos.
 - Foram identificados 7 registros com status `Cancelled`, desconsiderados nos indicadores de vendas e receita.
 - Não foram inventadas datas para preencher informações ausentes.
-- Como a planilha não informa a moeda, os valores financeiros são apresentados sem atribuição de símbolo monetário.
+- Os valores financeiros foram tratados numericamente para permitir os cálculos e as comparações, mantendo como referência a moeda indicada na planilha (R$).
 - A base não contém a data de abertura das oportunidades, portanto não permite calcular o tempo entre abertura e fechamento de uma venda.
 
 A base é uma amostra sanitizada para fins educacionais e não representa resultados oficiais da Porsche.
