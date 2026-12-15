@@ -117,13 +117,13 @@ Não foi utilizado agente com skill específico.
 
 ## 8. Evidências
 
-Serão adicionadas imagens demonstrando:
+### Dashboard completa
 
-- Dashboard completa.
-- Indicadores executivos.
-- Exemplo de aplicação dos filtros.
+![Visão geral da dashboard Porsche](assets/dashboard-porsche.png)
 
-As evidências ficarão na pasta `assets/` do repositório.
+### Exemplo de filtro aplicado — Porsche 911 Dakar
+
+![Dashboard com filtro aplicado](assets/dashboard-filtro.png)
 
 ## 9. Estrutura do projeto
 
