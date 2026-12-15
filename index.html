@@ -223,14 +223,34 @@ fillSelect("cityFilter",cityKeys,v=>v.replace("|",", "));
 fillSelect("yearFilter",uniq(validSales.map(d=>d.year)).sort((a,b)=>b-a));
 fillSelect("paymentFilter",uniq(validSales.map(d=>d.payment)));
 
-function activeRows(){
- const model=$("modelFilter").value, city=$("cityFilter").value, year=$("yearFilter").value, payment=$("paymentFilter").value;
- return validSales.filter(d=>
-  (!model||d.model===model)&&
-  (!city||(d.city+"|"+d.state)===city)&&
-  (!year||String(d.year)===year)&&
-  (!payment||d.payment===payment)
- );
+
+function normalizar(valor) {
+  return String(valor ?? "").trim().toLowerCase();
+}
+
+function activeRows() {
+  const model = $("modelFilter").value;
+  const city = $("cityFilter").value;
+  const year = $("yearFilter").value;
+  const payment = $("paymentFilter").value;
+
+  return validSales.filter(d => {
+    const modeloOK =
+      !model || normalizar(d.model) === normalizar(model);
+
+    const cidadeOK =
+      !city ||
+      normalizar(`${d.city}|${d.state}`) === normalizar(city);
+
+    const anoOK =
+      !year || normalizar(d.year) === normalizar(year);
+
+    const pagamentoOK =
+      !payment || normalizar(d.payment) === normalizar(payment);
+
+    return modeloOK && cidadeOK && anoOK && pagamentoOK;
+  });
+ 
 }
 function median(values){
  if(!values.length) return 0;
