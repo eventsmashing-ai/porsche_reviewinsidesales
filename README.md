@@ -146,3 +146,8 @@ https://github.com/eventsmashing-ai/porsche_reviewinsidesales
 ---
 
 Projeto desenvolvido para fins educacionais e de portfólio em análise de dados e Business Intelligence.
+
+### Limitações da análise
+
+- Não foi possível calcular o tempo de venda por cidade porque a base não possui a data de abertura das oportunidades.
+- A receita representa a soma dos valores registrados nas vendas e não corresponde ao lucro da empresa.
