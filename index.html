@@ -280,7 +280,7 @@ function barRows(container,items,max,kind="normal"){
   const metric = kind === "payment" ? x.count : x.total;
   const w = max > 0 ? Math.max(2, metric / max * 100) : 0;
   const label=kind==="payment"?`${x.name}`:x.name;
-  const val=kind==="payment"?`${x.count} <small>(${(x.share*100).toLocaleString("pt-BR",{maximumFractionDigits:0})}%)</small>`:`${compact(x.total)} <small>· ${x.count}</small>`;
+  const val=kind==="payment"?`${x.count} <small>(${(x.share*100).toLocaleString("pt-BR",{maximumFractionDigits:0})}%)</small>`:`${moneyCompact(x.total)} <small>· ${x.count}</small>`;
   return `<div class="${kind==="payment"?"payment-row":"bar-row"}">
    <div class="bar-name" title="${label}">${label}</div>
    <div class="bar-track"><div class="bar-fill ${i===0?"accent":""}" style="width:${w}%"></div></div>
@@ -305,7 +305,7 @@ function render(){
  $("kpiTopModelSub").textContent=leader?`${moneyCompact(leader.total)} · ${leader.count} vendas`:"Sem registros";
  const topModels=byModel.slice(0,8);
  barRows("modelChart",topModels,Math.max(1,...topModels.map(x=>x.total)));
- const hiPct=hi.rows.length?`Top 25% · ${hi.rows.length} vendas · corte ≥ ${fmt(hi.threshold)}`:"Sem vendas no quartil superior";
+ const hiPct=hi.rows.length?`Top 25% · ${hi.rows.length} vendas · corte ≥ ${moneyCompact(hi.threshold)}`:"Sem vendas no quartil superior";
  $("paymentSubtitle").textContent=hiPct;
  const payItems=payCounts.map(x=>({...x,share:x.count/Math.max(1,hi.rows.length)}));
  barRows("paymentChart",payItems,hiMax,"payment");
@@ -313,11 +313,11 @@ function render(){
  const topCities=byCity.slice(0,6);
  barRows("cityChart",topCities,Math.max(1,...topCities.map(x=>x.total)));
  $("insightModelTitle").textContent=leader?`${leader.name} lidera o valor acumulado.`:"Nenhum modelo no recorte.";
- $("insightModelText").textContent=leader?`${fmt(leader.total)} em ${leader.count} vendas. É receita registrada, não lucratividade.`:"Ajuste os filtros para ver o ranking.";
+ $("insightModelText").textContent=leader?`${moneyCompact(leader.total)} em ${leader.count} vendas. É receita registrada, não lucratividade.`:"Ajuste os filtros para ver o ranking.";
  $("insightPayTitle").textContent=hiLeader?`${hiLeader.name} lidera as maiores vendas.`:"Sem método dominante no recorte.";
- $("insightPayText").textContent=hiLeader?`${hiLeader.count} de ${hi.rows.length} vendas acima do corte de ${fmt(hi.threshold)}.`:"Ajuste os filtros para ver o meio de pagamento.";
+ $("insightPayText").textContent=hiLeader?`${hiLeader.count} de ${hi.rows.length} vendas acima do corte ≥ ${moneyCompact(hi.threshold)}.`:"Ajuste os filtros para ver o meio de pagamento.";
  $("insightCityTitle").textContent=cityLeader?`${cityLeader.name} lidera em receita.`:"Nenhuma cidade no recorte.";
- $("insightCityText").textContent=cityLeader?`${fmt(cityLeader.total)} em ${cityLeader.count} vendas. Não representa maior duração do ciclo.`:"Ajuste os filtros para ver o ranking.";
+ $("insightCityText").textContent=cityLeader?`${moneyCompact(cityLeader.total)} em ${cityLeader.count} vendas. Não representa maior duração do ciclo.`:"Ajuste os filtros para ver o ranking.";
 }
 ["modelFilter","cityFilter","yearFilter","paymentFilter"].forEach(id=>$(id).addEventListener("change",render));
 $("resetBtn").addEventListener("click",()=>{["modelFilter","cityFilter","yearFilter","paymentFilter"].forEach(id=>$(id).value="");render();});
