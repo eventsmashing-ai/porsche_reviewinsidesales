@@ -124,9 +124,11 @@ Não foi utilizado agente com skill específico.
 
 ## 9. Estrutura do projeto
 
-porsche_reviewinsidesales/
+    porsche_reviewinsidesales/
+│
 ├── index.html
 ├── README.md
+│
 └── assets/
     ├── porsche-dashboard-visao-geral.png
     └── porsche-dashboard-filtro.png
